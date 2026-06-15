@@ -1,0 +1,8 @@
+{
+  "name": "快樂收據助手",
+  "description": "使用 AI 智慧辨識收據與發票，讓記帳變得簡單又快樂！",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": []
+}

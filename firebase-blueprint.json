@@ -1,0 +1,37 @@
+{
+  "entities": {
+    "Receipt": {
+      "title": "Receipt",
+      "description": "A scanned or manually entered receipt",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "storeName": { "type": "string" },
+        "date": { "type": "string" },
+        "totalAmount": { "type": "number" },
+        "imageUrl": { "type": "string" },
+        "createdAt": { "type": "number" },
+        "ownerId": { "type": "string", "description": "UID of the user who owns this receipt" },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "name": { "type": "string" },
+              "price": { "type": "number" }
+            },
+            "required": ["id", "name", "price"]
+          }
+        }
+      },
+      "required": ["id", "storeName", "date", "totalAmount", "createdAt", "ownerId", "items"]
+    }
+  },
+  "firestore": {
+    "receipts/{receiptId}": {
+      "schema": "Receipt",
+      "description": "Collection of receipts"
+    }
+  }
+}
